@@ -6,6 +6,8 @@ from openai import OpenAI
 load_dotenv()
 api_key = os.getenv("OPENAI_API_KEY")
 
+client = OpenAI(api_key=api_key)
+
 st.set_page_config(
     page_title="🌟 CHATBOT",
     page_icon="🤖",
@@ -14,9 +16,6 @@ st.set_page_config(
 
 st.title("🤖 ChatBot AI")
 st.markdown("💬 **Talk with your AI assistant!**")
-
-if "model" not in st.session_state:
-    st.session_state["model"] = OpenAI(api_key=api_key)
 
 if "messages" not in st.session_state:
     st.session_state["messages"] = []
@@ -40,14 +39,13 @@ if prompt := st.chat_input("Type your message here ✍️"):
         st.markdown(f"🧑‍💻 **You:** {prompt}")
 
     with st.chat_message("assistant"):
-        client = st.session_state["model"]
-        stream = client.chat.completions.create(
+        response = client.chat.completions.create(
             model="gpt-4o-mini",
             messages=[{"role": msg["role"], "content": msg["content"]} for msg in st.session_state["messages"]],
             temperature=temp,
             max_tokens=max_tokens,
-            stream=True,
         )
-        response = st.write_stream(stream)
+        assistant_reply = response.choices[0].message.content
+        st.markdown(f"🤖 **Assistant:** {assistant_reply}")
 
-    st.session_state["messages"].append({"role": "assistant", "content": response})
+    st.session_state["messages"].append({"role": "assistant", "content": assistant_reply})
