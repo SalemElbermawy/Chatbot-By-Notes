@@ -55,7 +55,7 @@ with st.form("note_form"):
         st.rerun()
 
 if st.session_state.notes:
-    st.subheader("Your Notes")
+    st.subheader("Your Notes")   
     
     for note in reversed(st.session_state.notes):
         st.markdown(f'<div class="note-box">{note["text"]}<div class="note-date">Added: {note["time"]}</div></div>', unsafe_allow_html=True)
