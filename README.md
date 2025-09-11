@@ -1,6 +1,6 @@
 # Chatbot by Notes
 
-## 📌 Overview
+## 📌 Overview    (the note page for making and write the notes which you get from Chat not the opposite) 
 Chatbot by Notes is a simple note-taking chatbot application.  
 It allows users to:
 - Add personal notes.
