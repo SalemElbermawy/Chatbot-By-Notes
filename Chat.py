@@ -22,7 +22,7 @@ if "messages" not in st.session_state:
 
 st.sidebar.title("⚙️ Model Parameters")
 temp = st.sidebar.slider("Temperature 🌡️", min_value=0.0, max_value=2.0, value=0.7, step=0.1)
-max_tokens = st.sidebar.slider("Max Tokens 📝", min_value=1, max_value=4096, value=256)
+max_tokens = st.sidebar.slider("Max Tokens 📝", min_value=1, max_value=4096, value=4000)
 
 for message in st.session_state["messages"]:
     if message["role"] == "user":
